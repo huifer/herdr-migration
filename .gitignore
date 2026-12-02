@@ -1,0 +1,5 @@
+tui-snapshot.json
+*.snapshot.json
+.DS_Store
+__pycache__/
+*.pyc
