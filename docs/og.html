@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    background:
+      radial-gradient(900px 500px at 75% -10%, rgba(56,139,253,.14), transparent 60%),
+      radial-gradient(700px 420px at 10% 110%, rgba(63,185,80,.10), transparent 60%),
+      linear-gradient(rgba(240,246,252,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240,246,252,.035) 1px, transparent 1px),
+      #0b0f14;
+    background-size: auto, auto, 32px 32px, 32px 32px, auto;
+    color: #e6edf3;
+    display: flex; flex-direction: column;
+    padding: 46px 72px 34px;
+    position: relative;
+  }
+  .glow { position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(1000px 300px at 50% 0%, rgba(56,139,253,.08), transparent 70%); }
+  header { display:flex; align-items:center; gap:14px; margin-bottom: 26px; }
+  .dot { width:14px; height:14px; border-radius:50%; }
+  .r { background:#ff5f57; } .y { background:#febc2e; } .g { background:#28c840; }
+  .path { margin-left:8px; font-size:17px; color:#8b949e; }
+  .path b { color:#58a6ff; font-weight:600; }
+
+  main { flex: 1; display: flex; align-items: center; gap: 44px; min-height: 0; }
+  .text { flex: 1.15; min-width: 0; }
+  h1 { font-size: 64px; font-weight: 700; letter-spacing: -1.5px; line-height: 1; white-space: nowrap; }
+  h1 .accent { color: #58a6ff; }
+  .sub { margin-top: 18px; font-size: 22px; line-height: 1.5; color:#c9d1d9; font-family: -apple-system, "PingFang SC", sans-serif; }
+  .sub .hl { color:#7ee787; }
+  .zh { margin-top: 10px; font-size: 18px; color:#8b949e; font-family: -apple-system, "PingFang SC", sans-serif; white-space: nowrap; }
+  .tags { margin-top: 24px; display:flex; gap:12px; }
+  .tag { font-size: 16px; padding: 7px 15px; border:1px solid #30363d; border-radius: 999px; color:#8b949e; white-space: nowrap; }
+  .tag b { color:#e6edf3; font-weight:600; }
+
+  /* windows */
+  .visual { flex: 1; display:flex; align-items:center; gap: 22px; }
+  .win { background:#0d1117; border:1px solid #30363d; border-radius:14px; overflow:hidden;
+         box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+  .win .bar { display:flex; align-items:center; gap:6px; padding:10px 12px; background:#161b22; border-bottom:1px solid #30363d; }
+  .win .bar i { width:10px; height:10px; border-radius:50%; display:block; }
+  .term { width: 268px; }
+  .term .body { padding:14px 16px; font-size:14px; line-height:1.9; }
+  .p { color:#8b949e; } .cmd { color:#e6edf3; } .ok { color:#7ee787; } .dim { color:#484f58; }
+  .arrow { font-size: 40px; color:#58a6ff; text-shadow:0 0 24px rgba(56,139,253,.6); }
+  .desk { width: 292px; }
+  .desk .layout { display:flex; height: 158px; }
+  .side { width: 74px; background:#161b22; border-right:1px solid #30363d; padding:12px 10px; }
+  .side div { height:9px; border-radius:4px; background:#30363d; margin-bottom:11px; }
+  .side div.on { background:#1f6feb; }
+  .panes { flex:1; display:flex; gap:8px; padding:10px; }
+  .pane { flex:1; background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:10px; }
+  .pane .t { font-size:12px; color:#8b949e; margin-bottom:10px; }
+  .pane .l { height:7px; border-radius:4px; background:#21262d; margin-bottom:8px; }
+  .pane .l.s { width:60%; }
+  .status { display:flex; gap:6px; align-items:center; margin-top:12px; font-size:12px; }
+  .status i { width:8px; height:8px; border-radius:50%; display:block; }
+  .working { background:#d29922; box-shadow:0 0 8px rgba(210,153,34,.8); }
+  .idle { background:#7ee787; }
+
+  footer { display:flex; align-items:center; justify-content:space-between; margin-top: 26px; flex: none;
+           font-size: 16px; color:#8b949e; }
+  footer .repo b { color:#e6edf3; }
+  .mit { border:1px solid #30363d; border-radius:6px; padding:4px 12px; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <header>
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="path"><b>herdr-migrate</b> — TUI ➜ desktop app</span>
+  </header>
+
+  <main>
+    <div class="text">
+      <h1>herdr<span class="accent">-migrate</span></h1>
+      <div class="sub">Keep your <span class="hl">agents' conversations</span><br>while moving to the desktop app.</div>
+      <div class="zh">从 Herdr TUI 迁移到桌面版，agent 对话原样续接。</div>
+      <div class="tags">
+        <span class="tag"><b>pi</b> --session</span>
+        <span class="tag"><b>claude</b> --continue</span>
+        <span class="tag"><b>dry-run</b> first</span>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="win term">
+        <div class="bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></div>
+        <div class="body">
+          <div><span class="p">$</span> <span class="cmd">herdr</span> <span class="dim">— 28 workspaces</span></div>
+          <div><span class="p">$</span> <span class="cmd">python3 migrate.py</span></div>
+          <div class="ok">✔ api-base migrated</div>
+          <div class="ok">✔ pi --session resumed</div>
+          <div class="dim">▊</div>
+        </div>
+      </div>
+      <div class="arrow">➜</div>
+      <div class="win desk">
+        <div class="bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></div>
+        <div class="layout">
+          <div class="side"><div class="on"></div><div></div><div></div><div></div><div></div></div>
+          <div class="panes">
+            <div class="pane">
+              <div class="t">pi · api-base</div>
+              <div class="l"></div><div class="l"></div><div class="l s"></div>
+              <div class="status"><i class="idle"></i> idle</div>
+            </div>
+            <div class="pane">
+              <div class="t">claude · WebMCP</div>
+              <div class="l"></div><div class="l s"></div>
+              <div class="status"><i class="working"></i> working</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span class="repo">github.com/<b>huifer/herdr-migration</b></span>
+    <span class="mit">MIT</span>
+  </footer>
+</body>
+</html>

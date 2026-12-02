@@ -1,5 +1,7 @@
 # herdr-migrate
 
+<p align="center"><img src="docs/og.png" alt="herdr-migrate — keep your agents' conversations while moving to the desktop app" width="720"></p>
+
 Migrate your **Herdr TUI** sessions to the **Herdr desktop app** — spaces, tabs, panes, and (most importantly) your agents' conversations.
 
 **English** | [简体中文](README.zh-CN.md)

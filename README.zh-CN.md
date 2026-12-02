@@ -1,5 +1,7 @@
 # herdr-migrate
 
+<p align="center"><img src="docs/og.png" alt="herdr-migrate — 从 Herdr TUI 迁移到桌面版，agent 对话原样续接" width="720"></p>
+
 把 **Herdr TUI** 的会话迁移到 **Herdr 桌面版**——space、tab、pane，以及最重要的：agent 的对话。
 
 [English](README.md) | **简体中文**
